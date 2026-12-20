@@ -11,6 +11,7 @@ Output: results/estimator_check.csv, results/estimator_check_by_band.csv
 import sys, zlib
 import numpy as np, pandas as pd
 import clerical_design as cd
+import designs as dz
 from common import load, RESULTS
 
 
@@ -19,7 +20,7 @@ def main(R):
     dom = {"global": np.zeros(pt.N, dtype=int), "band": pt.band}
     rows, brows = [], []
     for kind in ("D2", "D2A"):
-        d = cd.build_design(pt, kind, None, natural=True)
+        d = cd.build_design(pt, kind, None, natural=True, split=dz.accepted(pt))
         est = cd.Estimator(d, pt, dom)
         rng = np.random.default_rng(zlib.crc32(f"estcheck|{kind}".encode()))
         g, gp, b, bp = [], [], [], []

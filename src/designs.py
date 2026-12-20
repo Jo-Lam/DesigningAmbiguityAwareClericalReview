@@ -9,8 +9,10 @@ Strata (all nested within score bands except the ambiguity-first set):
   AF    ambiguity level, then deciles of match probability within level
   BP    score band x agreement pattern
   BPA   score band x agreement pattern x ambiguity level
-Strata are capped at B/CAP_DIV: the largest are kept and the rest merged into residual strata defined by band
-(and ambiguity level, where used).
+Every set of strata, score bands included, is split at the decision threshold SPLIT_T (0.5): whether a pair is
+accepted is known for every candidate pair, and without the split a stratum's accepted pairs can go unreviewed,
+biasing estimated precision. Strata are capped at B/CAP_DIV: the largest are kept and the rest merged into
+residual strata defined by band and acceptance (and ambiguity level, where used).
 
 Allocations:
   PROP-*  proportional: the same fraction of pairs in every stratum (at least FLOOR pairs per stratum)
@@ -23,6 +25,17 @@ import clerical_design as cd
 
 FLOOR = 2
 CAP_DIV = 10
+SPLIT_T = 0.5   # every stratum is split at the operational decision threshold (acceptance is known for every pair)
+
+
+def accepted(pt) -> np.ndarray:
+    """1 if the pair is accepted as a link at the decision threshold SPLIT_T, else 0."""
+    return (pt.prob >= SPLIT_T).astype(np.int64)
+
+
+def split_band(pt) -> np.ndarray:
+    """Score band split at the decision threshold: the reference strata of current practice."""
+    return cd._factorize_keys([pt.band, accepted(pt)])
 
 DESIGNS = ["PROP-B", "PROP-BA", "PROP-AF", "AF-eq", "PROP-BP", "PROP-BPA", "TM-BPA",
            "OR-B", "OR-BA", "OR-AF", "OR-BP", "OR-BPA"]
@@ -76,23 +89,27 @@ def within_level_deciles(pt, ngroups=10, min_size=1000):
 
 
 def build_strata(pt, kind, B, cap_div=None):
-    cap = max(int(B // (cap_div or CAP_DIV)), pt.nb)
+    """Strata for each design, all split at the decision threshold SPLIT_T. Residual strata (when the number of
+    strata is capped) are keyed by band and acceptance (and ambiguity level, where used)."""
+    acc = accepted(pt)
+    nb_split = int(split_band(pt).max()) + 1
+    cap = max(int(B // (cap_div or CAP_DIV)), nb_split)
     if kind == "B":
-        return pt.band.astype(np.int64)
+        return split_band(pt)
     if kind == "BA":
-        return cd.make_strata(pt, [pt.band, pt.ambig_level], [pt.band], cap)
+        return cd.make_strata(pt, [pt.band, acc, pt.ambig_level], [pt.band, acc], cap)
     if kind == "AF":
-        return within_level_deciles(pt)
+        return cd._factorize_keys([within_level_deciles(pt), acc])
     if kind == "BP":
-        return cd.make_strata(pt, [pt.band, pt.pattern], [pt.band], cap)
+        return cd.make_strata(pt, [pt.band, acc, pt.pattern], [pt.band, acc], cap)
     if kind == "BPA":
-        return cd.make_strata(pt, [pt.band, pt.pattern, pt.ambig_level], [pt.band, pt.ambig_level], cap)
+        return cd.make_strata(pt, [pt.band, acc, pt.pattern, pt.ambig_level], [pt.band, acc, pt.ambig_level], cap)
     raise ValueError(kind)
 
 
 def make_design(pt, name, B, cap_div=None) -> cd.Design:
     if name == "TM-BPA":
-        d = cd.build_design(pt, "D2A", B)
+        d = cd.build_design(pt, "D2A", B, split=accepted(pt))
         d.name = name
         return d
     kind = "AF" if name == "AF-eq" else name.split("-")[1]

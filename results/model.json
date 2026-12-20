@@ -8,7 +8,7 @@
         "cluster"
     ],
     "sql_dialect": "duckdb",
-    "linker_uid": "6l8u671w",
+    "linker_uid": "0j7vxnf2",
     "em_convergence": 0.0001,
     "max_iterations": 25,
     "bayes_factor_column_prefix": "bf_",
@@ -139,7 +139,7 @@
                 {
                     "sql_condition": "damerau_levenshtein(\"dob_l\", \"dob_r\") <= 1",
                     "label_for_charts": "DamerauLevenshtein distance <= 1",
-                    "m_probability": 0.27343725403350416,
+                    "m_probability": 0.2734372540335042,
                     "u_probability": 0.02216363557642169,
                     "fix_m_probability": false,
                     "fix_u_probability": false
@@ -147,7 +147,7 @@
                 {
                     "sql_condition": "ABS(EPOCH(try_strptime(\"dob_l\", '%Y-%m-%d')) - EPOCH(try_strptime(\"dob_r\", '%Y-%m-%d'))) <= 2629800.0",
                     "label_for_charts": "Abs date difference <= 1 month",
-                    "m_probability": 0.002702789850979514,
+                    "m_probability": 0.0027027898509795144,
                     "u_probability": 0.002235432977483778,
                     "fix_m_probability": false,
                     "fix_u_probability": false
@@ -155,7 +155,7 @@
                 {
                     "sql_condition": "ABS(EPOCH(try_strptime(\"dob_l\", '%Y-%m-%d')) - EPOCH(try_strptime(\"dob_r\", '%Y-%m-%d'))) <= 31557600.0",
                     "label_for_charts": "Abs date difference <= 1 year",
-                    "m_probability": 0.0065244966508642335,
+                    "m_probability": 0.006524496650864233,
                     "u_probability": 0.031153370468189084,
                     "fix_m_probability": false,
                     "fix_u_probability": false
@@ -163,7 +163,7 @@
                 {
                     "sql_condition": "ABS(EPOCH(try_strptime(\"dob_l\", '%Y-%m-%d')) - EPOCH(try_strptime(\"dob_r\", '%Y-%m-%d'))) <= 315576000.0",
                     "label_for_charts": "Abs date difference <= 10 year",
-                    "m_probability": 0.02959138161239501,
+                    "m_probability": 0.02959138161239499,
                     "u_probability": 0.23566790972427465,
                     "fix_m_probability": false,
                     "fix_u_probability": false
@@ -171,7 +171,7 @@
                 {
                     "sql_condition": "ELSE",
                     "label_for_charts": "All other comparisons",
-                    "m_probability": 0.010366737068041816,
+                    "m_probability": 0.010366737068041811,
                     "u_probability": 0.7064980977641905,
                     "fix_m_probability": false,
                     "fix_u_probability": false
@@ -216,7 +216,7 @@
                 {
                     "sql_condition": "NULLIF(regexp_extract(\"postcode_fake_l\", '^[A-Za-z]{1,2}', 0), '') = NULLIF(regexp_extract(\"postcode_fake_r\", '^[A-Za-z]{1,2}', 0), '')",
                     "label_for_charts": "Exact match on area",
-                    "m_probability": 0.1028510530521491,
+                    "m_probability": 0.10285105305214912,
                     "u_probability": 0.010938964213134356,
                     "fix_m_probability": false,
                     "fix_u_probability": false

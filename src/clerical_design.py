@@ -269,9 +269,10 @@ def ambig_factors(L: int, fmax=1.6, fmin=0.7) -> np.ndarray:
 
 def build_design(pt: PairTable, kind: str, B: Optional[int], *, profile=None,
                  fmax=1.6, fmin=0.7, p0_mode="model", p0_clip=(0.05, 0.95),
-                 n_floor=2, min_per_stratum=10, natural=False) -> Design:
+                 n_floor=2, min_per_stratum=10, natural=False, split=None) -> Design:
     """kind in {D0,D1,D2,D3,D4}; B = number of pairs (None with natural=True gives the
-    uncollapsed design at c=1)."""
+    uncollapsed design at c=1). split: optional 0/1 array (acceptance at the decision threshold) by which every
+    stratum, residual strata included, is also divided."""
     N = pt.N
     if kind == "D0":
         s = np.zeros(N, dtype=np.int64)
@@ -298,6 +299,9 @@ def build_design(pt: PairTable, kind: str, B: Optional[int], *, profile=None,
             "D4": [pt.band, pt.pattern, pt.ambig_level, pt.gender],
             "D2A": [pt.band, pt.pattern, pt.ambig_level]}[kind]
     resid = {"D2": [pt.band], "D3": [pt.band], "D4": [pt.band, pt.ambig_level], "D2A": [pt.band, pt.ambig_level]}[kind]
+    if split is not None:
+        cols = [pt.band, split] + cols[1:]
+        resid = [pt.band, split] + resid[1:]
     max_strata = None if natural else max(int(B // min_per_stratum), pt.nb)
     s = make_strata(pt, cols, resid, max_strata)
     S = s.max() + 1

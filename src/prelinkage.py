@@ -22,6 +22,7 @@ import sys
 import numpy as np, pandas as pd
 from splink import splink_datasets
 import clerical_design as cd
+import designs as dz
 from common import load, RESULTS, budget_of
 
 ID_COLS = ["first_name", "surname", "dob", "postcode_fake", "birth_place", "occupation", "gender"]
@@ -50,9 +51,10 @@ def signature_ambiguity(df):
 
 def headroom(pt):
     y = pt.y.astype(float); N = pt.N
-    strat = {"score band": [pt.band], "band x agreement pattern": [pt.band, pt.pattern],
-             "band x ambiguity": [pt.band, pt.ambig_level],
-             "band x pattern x ambiguity": [pt.band, pt.pattern, pt.ambig_level]}
+    acc = dz.accepted(pt)   # every set of strata, score bands included, is split at the decision threshold
+    strat = {"score band": [pt.band, acc], "band x agreement pattern": [pt.band, acc, pt.pattern],
+             "band x ambiguity": [pt.band, acc, pt.ambig_level],
+             "band x pattern x ambiguity": [pt.band, acc, pt.pattern, pt.ambig_level]}
 
     def stats(s):
         k = s.max() + 1
@@ -72,7 +74,7 @@ def headroom(pt):
                 break
         return n
 
-    Nb, pb, S2b = stats(pt.band.astype(np.int64))
+    Nb, pb, S2b = stats(dz.split_band(pt))
     base_within = (Nb * pb * (1 - pb)).sum()
     rows = []
     for lab in ("1000", "10000", "5pct", "10pct"):
@@ -104,18 +106,24 @@ def main():
                    agreement_patterns=int(pt.pattern.max() + 1),
                    gender_missing_share_of_pairs=float((pt.gender == 2).mean()))
     # 2. candidate pairs: bands, patterns, strata
-    d = pd.DataFrame({"band": pt.band + 1, "prob": pt.prob, "y": pt.y, "pat": pt.pattern, "a": pt.ambig_level})
+    d = pd.DataFrame({"band": pt.band + 1, "prob": pt.prob, "y": pt.y, "pat": pt.pattern, "a": pt.ambig_level,
+                      "acc": dz.accepted(pt)})
     bt = d.groupby("band").agg(pairs=("y", "size"), mean_probability=("prob", "mean"),
                                true_match_rate=("y", "mean"), patterns=("pat", "nunique"))
-    bt["band_x_pattern_strata"] = d.groupby(["band", "pat"]).size().groupby(level=0).size()
-    bt["band_x_pattern_x_ambiguity_strata"] = d.groupby(["band", "pat", "a"]).size().groupby(level=0).size()
-    bt["median_pairs_band_x_pattern"] = d.groupby(["band", "pat"]).size().groupby(level=0).median()
-    bt["median_pairs_band_x_pattern_x_ambiguity"] = d.groupby(["band", "pat", "a"]).size().groupby(level=0).median()
+    # strata are split at the decision threshold (acc), so a pattern in the band that contains the threshold can
+    # form two strata
+    BP, BPA = ["band", "acc", "pat"], ["band", "acc", "pat", "a"]
+    bt["accepted_pairs"] = d.groupby("band").acc.sum()
+    bt["band_x_pattern_strata"] = d.groupby(BP).size().groupby(level=0).size()
+    bt["band_x_pattern_x_ambiguity_strata"] = d.groupby(BPA).size().groupby(level=0).size()
+    bt["median_pairs_band_x_pattern"] = d.groupby(BP).size().groupby(level=0).median()
+    bt["median_pairs_band_x_pattern_x_ambiguity"] = d.groupby(BPA).size().groupby(level=0).median()
     bt.to_csv(RESULTS / "bands_and_strata.csv")
-    sz_bp = d.groupby(["band", "pat"]).size(); sz_bpa = d.groupby(["band", "pat", "a"]).size()
+    sz_bp = d.groupby(BP).size(); sz_bpa = d.groupby(BPA).size()
     summary.update(median_stratum_bp=float(sz_bp.median()), median_stratum_bpa=float(sz_bpa.median()),
                    share_strata_lt10_bp=float((sz_bp < 10).mean()), share_strata_lt10_bpa=float((sz_bpa < 10).mean()),
-                   share_bp_strata_split_by_ambiguity=float((d.groupby(["band", "pat"]).a.nunique() > 1).mean()))
+                   share_bp_strata_split_by_ambiguity=float((d.groupby(BP).a.nunique() > 1).mean()),
+                   bands_containing_threshold=[int(b) for b in bt.index[(bt.accepted_pairs > 0) & (bt.accepted_pairs < bt.pairs)]])
     ppb = d.groupby("pat").band.nunique()
     summary.update(patterns_in_more_than_one_band=int((ppb > 1).sum()),
                    share_pairs_in_multiband_patterns=float(d.pat.isin(ppb[ppb > 1].index).mean()),
