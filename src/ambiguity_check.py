@@ -37,8 +37,9 @@ def main():
     bl = d.groupby(["band", "a"]).apply(summ, include_groups=False)
     bl.to_csv(RESULTS / "ambiguity_by_band_level.csv")
     # within-band variance explained by ambiguity, band by band
-    vb = d.groupby("band").y.agg(lambda s: len(s) * s.mean() * (1 - s.mean()))
-    vba = d.groupby(["band", "a"]).y.agg(lambda s: len(s) * s.mean() * (1 - s.mean())).groupby(level=0).sum()
+    # score bands split at the decision threshold, as in every design
+    vb = d.groupby(["band", "acc"]).y.agg(lambda s: len(s) * s.mean() * (1 - s.mean())).groupby(level=0).sum()
+    vba = d.groupby(["band", "acc", "a"]).y.agg(lambda s: len(s) * s.mean() * (1 - s.mean())).groupby(level=0).sum()
     expl = (1 - vba / vb).fillna(0)
     # ambiguity excluding true duplicates (truth-based diagnostic): perplexity over candidates from OTHER people
     other = raw[raw.cluster_l != raw.cluster_r]
@@ -48,7 +49,7 @@ def main():
     cuts = np.quantile(score_o, [1 / 3, 2 / 3])
     lev_o = 1 + np.searchsorted(cuts, score_o, side="right")
     d["a_other"] = lev_o
-    vbo = d.groupby(["band", "a_other"]).y.agg(lambda s: len(s) * s.mean() * (1 - s.mean())).groupby(level=0).sum()
+    vbo = d.groupby(["band", "acc", "a_other"]).y.agg(lambda s: len(s) * s.mean() * (1 - s.mean())).groupby(level=0).sum()
     out = dict(within_band_variance_explained_ambiguity=float(1 - vba.sum() / vb.sum()),
                within_band_variance_explained_ambiguity_other_people=float(1 - vbo.sum() / vb.sum()),
                explained_by_band={int(k): float(v) for k, v in expl.items()},

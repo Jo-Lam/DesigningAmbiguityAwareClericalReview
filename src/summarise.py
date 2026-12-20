@@ -34,7 +34,10 @@ def fmt(x, d=None):
         return "–"
     if d is None:
         ax = abs(x); d = 3 if ax < 0.1 else (2 if ax < 10 else 1)
-    return f"{x:.{d}f}".replace("-", "−")
+    out = f"{x:.{d}f}"
+    if float(out) == 0:          # no "−0.00"
+        out = out.lstrip("-")
+    return out.replace("-", "−")
 
 
 def pct(x, d=1):
@@ -185,7 +188,8 @@ def main():
     s5 = pd.concat([base, sc]).sort_values(["budget_label", "design", "config"])
     T.append("## Supplementary Table S7. Maximum number of strata: RMSE (pp)\n\n" + md(pd.DataFrame({
         "Budget": s5.budget_label.map(BT), "Design": s5.design.map(dz.LABELS), "Max. strata": s5.config, "Strata": s5.strata,
-        "True-match proportion": s5.mr_rmse.map(fmt), "Precision": s5["P0.5_rmse"].map(fmt), "Recall": s5["R0.5_rmse"].map(fmt)})))
+        "RMSE (pp), true-match proportion": s5.mr_rmse.map(fmt), "RMSE (pp), precision": s5["P0.5_rmse"].map(fmt),
+        "RMSE (pp), recall": s5["R0.5_rmse"].map(fmt)})))
     for _, r in s5.iterrows():
         F[f"cap_{r.design}_{r.budget_label}_{r.config.split()[-2] if 'default' in r.config else r.config.split()[-1]}_mr"] = fmt(r.mr_rmse)
         F[f"cap_{r.design}_{r.budget_label}_{r.config.split()[-2] if 'default' in r.config else r.config.split()[-1]}_strata"] = f"{int(r.strata):,}"
@@ -273,7 +277,8 @@ def figures(cmp_, sens):
     for cfg, col, lab in [("none", BLUE, "No reviewer error"), ("5% uniform", ORANGE, "5% of decisions wrong"),
                           ("5%, x3 in most ambiguous", "#b2182b", "5%, ×3 for most ambiguous pairs")]:
         y = [re_[(re_.budget_label == b) & (re_.design == "PROP-B") & (re_.config == cfg)]["P0.5_rmse"].iloc[0] for b in bls]
-        ax.plot(x, y, marker="o", color=col, lw=2, ms=6, mec="#fcfcfb", label=lab)
+        ax.plot(x, y, color=col, lw=2, label=lab)                                   # legend shows a plain line
+        ax.plot(x, y, ls="none", marker="o", color=col, ms=6, mec="#fcfcfb")
         ax.annotate(f"{y[-1]:.2f}", (x[-1], y[-1]), xytext=(6, 0), textcoords="offset points", va="center", fontsize=8, color=INK)
     ax.set_xscale("log"); ax.set_xticks(x, ["1,000", "10,000", "22,537\n(5%)"]); ax.minorticks_off()
     ax.set_xlabel("Number of reviewed pairs"); ax.set_ylabel("RMSE of estimated precision (pp)")

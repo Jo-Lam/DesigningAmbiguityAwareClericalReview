@@ -9,7 +9,7 @@
 | 3                  | 48,479    | 0.000              | 0.55                        | 123                       | 24                            | 288                                   | 14                                        |
 | 4                  | 38,505    | 0.000              | 0.90                        | 170                       | 16                            | 387                                   | 11                                        |
 | 5                  | 45,000    | 0.003              | 4.42                        | 276                       | 12                            | 616                                   | 8                                         |
-| 6                  | 45,258    | 0.218              | 53.41                       | 570                       | 9                             | 1,258                                 | 5                                         |
+| 6                  | 45,258    | 0.218              | 53.41                       | 765                       | 7                             | 1,603                                 | 5                                         |
 | 7                  | 44,905    | 0.947              | 93.36                       | 606                       | 9                             | 1,362                                 | 6                                         |
 | 8                  | 45,059    | 0.999              | 98.95                       | 516                       | 12                            | 1,190                                 | 7                                         |
 | 9                  | 45,074    | 1.000              | 99.96                       | 312                       | 22                            | 751                                   | 13                                        |
@@ -19,41 +19,41 @@
 
 | Stratification             | Allocation          | Strata   | Within-band variance explained (%)   | SE, 1,000 pairs   | SE, 10,000 pairs   | SE, 5%   | SE, 10%   |
 |:---------------------------|:--------------------|:---------|:-------------------------------------|:------------------|:-------------------|:---------|:----------|
-| Score band                 | Proportional        | 10       | 0.0                                  | 0.62              | 0.19               | 0.13     | 0.087     |
-|                            | Neyman (true rates) |          |                                      | 0.42              | 0.13               | 0.083    | 0.055     |
-| Band × ambiguity           | Proportional        | 34       | 0.7                                  | 0.62              | 0.19               | 0.13     | 0.087     |
-|                            | Neyman (true rates) |          |                                      | 0.41              | 0.13               | 0.082    | 0.054     |
-| Band × pattern             | Proportional        | 2,827    | 48.3                                 | 0.45              | 0.14               | 0.092    | 0.063     |
-|                            | Neyman (true rates) |          |                                      | 0.20              | 0.060              | 0.037    | 0.021     |
-| Band × pattern × ambiguity | Proportional        | 6,497    | 51.1                                 | 0.43              | 0.14               | 0.089    | 0.062     |
-|                            | Neyman (true rates) |          |                                      | 0.18              | 0.054              | 0.032    | 0.018     |
+| Score band                 | Proportional        | 11       | 0.0                                  | 0.61              | 0.19               | 0.12     | 0.086     |
+|                            | Neyman (true rates) |          |                                      | 0.41              | 0.13               | 0.083    | 0.055     |
+| Band × ambiguity           | Proportional        | 37       | 0.8                                  | 0.60              | 0.19               | 0.12     | 0.086     |
+|                            | Neyman (true rates) |          |                                      | 0.41              | 0.13               | 0.081    | 0.054     |
+| Band × pattern             | Proportional        | 3,022    | 49.4                                 | 0.43              | 0.14               | 0.089    | 0.061     |
+|                            | Neyman (true rates) |          |                                      | 0.19              | 0.058              | 0.035    | 0.020     |
+| Band × pattern × ambiguity | Proportional        | 6,842    | 52.3                                 | 0.42              | 0.13               | 0.087    | 0.060     |
+|                            | Neyman (true rates) |          |                                      | 0.17              | 0.051              | 0.031    | 0.017     |
 
 ## Table 4. True values and RMSE (pp): current practice and band × pattern strata, both proportional
 
 | Estimand                                    | True value (%)   | Design           | 1,000 pairs   | 10,000 pairs   | 5%    | 10%   |
 |:--------------------------------------------|:-----------------|:-----------------|:--------------|:---------------|:------|:------|
-| Overall true-match proportion               | 45.2             | Current practice | 0.63          | 0.19           | 0.12  | 0.081 |
-|                                             |                  | Band × pattern   | 0.56          | 0.15           | 0.095 | 0.060 |
-|                                             |                  | Reduction (%)    | 10            | 21             | 18    | 26    |
-| Precision (threshold 0.5)                   | 97.3             | Current practice | 0.73          | 0.23           | 0.15  | 0.11  |
-|                                             |                  | Band × pattern   | 0.69          | 0.20           | 0.13  | 0.084 |
-|                                             |                  | Reduction (%)    | 5             | 16             | 17    | 20    |
-| Recall (threshold 0.5)                      | 89.6             | Current practice | 1.04          | 0.32           | 0.19  | 0.15  |
-|                                             |                  | Band × pattern   | 0.96          | 0.26           | 0.16  | 0.10  |
-|                                             |                  | Reduction (%)    | 8             | 19             | 16    | 30    |
-| True-match proportion, most ambiguous level | 48.1             | Current practice | 1.13          | 0.36           | 0.21  | 0.16  |
-|                                             |                  | Band × pattern   | 1.02          | 0.27           | 0.19  | 0.11  |
-|                                             |                  | Reduction (%)    | 9             | 25             | 12    | 29    |
+| Overall true-match proportion               | 45.2             | Current practice | 0.62          | 0.18           | 0.11  | 0.081 |
+|                                             |                  | Band × pattern   | 0.56          | 0.15           | 0.095 | 0.058 |
+|                                             |                  | Reduction (%)    | 10            | 20             | 16    | 28    |
+| Precision (threshold 0.5)                   | 97.3             | Current practice | 0.75          | 0.23           | 0.15  | 0.10  |
+|                                             |                  | Band × pattern   | 0.71          | 0.18           | 0.11  | 0.079 |
+|                                             |                  | Reduction (%)    | 5             | 23             | 30    | 24    |
+| Recall (threshold 0.5)                      | 89.6             | Current practice | 1.03          | 0.32           | 0.19  | 0.15  |
+|                                             |                  | Band × pattern   | 0.96          | 0.25           | 0.16  | 0.10  |
+|                                             |                  | Reduction (%)    | 7             | 20             | 16    | 33    |
+| True-match proportion, most ambiguous level | 48.1             | Current practice | 1.12          | 0.35           | 0.21  | 0.16  |
+|                                             |                  | Band × pattern   | 1.04          | 0.26           | 0.19  | 0.11  |
+|                                             |                  | Reduction (%)    | 7             | 26             | 10    | 31    |
 
 ## Table 5. RMSE (pp) of the estimated overall true-match proportion, 300 replicates
 
 | Strata                      | Proportional, 10,000 pairs   | Proportional, 5%   | Neyman, true rates, 10,000 pairs   | Neyman, true rates, 5%   | Other allocation, 10,000 pairs   | Other allocation, 5%   |
 |:----------------------------|:-----------------------------|:-------------------|:-----------------------------------|:-------------------------|:---------------------------------|:-----------------------|
-| Score band                  | 0.19 (ref.)                  | 0.12 (ref.)        | 0.13                               | 0.084                    | –                                | –                      |
-| Band × ambiguity            | 0.19                         | 0.12               | 0.13                               | 0.084                    | –                                | –                      |
-| Ambiguity, then match score | 0.20                         | 0.13               | 0.12                               | 0.087                    | 0.20 ᵃ                           | 0.13 ᵃ                 |
-| Band × pattern              | 0.15                         | 0.095              | 0.079                              | 0.040                    | –                                | –                      |
-| Band × pattern × ambiguity  | 0.15                         | 0.092              | 0.081                              | 0.044                    | 0.33 ᵇ                           | 0.18 ᵇ                 |
+| Score band                  | 0.18 (ref.)                  | 0.11 (ref.)        | 0.13                               | 0.083                    | –                                | –                      |
+| Band × ambiguity            | 0.19                         | 0.12               | 0.13                               | 0.083                    | –                                | –                      |
+| Ambiguity, then match score | 0.20                         | 0.13               | 0.11                               | 0.084                    | 0.19 ᵃ                           | 0.13 ᵃ                 |
+| Band × pattern              | 0.15                         | 0.095              | 0.077                              | 0.039                    | –                                | –                      |
+| Band × pattern × ambiguity  | 0.15                         | 0.089              | 0.080                              | 0.042                    | 0.34 ᵇ                           | 0.18 ᵇ                 |
 
 ᵃ Equal budget per ambiguity level. ᵇ Target margins of error (Equation 6).
 
@@ -65,9 +65,9 @@
 |:----------------------------|:-----------------------------|:-------------------|:-----------------------------------|:-------------------------|:---------------------------------|:-----------------------|
 | Score band                  | 0.23 (ref.)                  | 0.15 (ref.)        | 0.19                               | 0.11                     | –                                | –                      |
 | Band × ambiguity            | 0.24                         | 0.14               | 0.19                               | 0.11                     | –                                | –                      |
-| Ambiguity, then match score | 0.23                         | 0.16               | 0.19                               | 0.12                     | 0.26 ᵃ                           | 0.15 ᵃ                 |
-| Band × pattern              | 0.20                         | 0.13               | 0.097                              | 0.054                    | –                                | –                      |
-| Band × pattern × ambiguity  | 0.20                         | 0.13               | 0.12                               | 0.055                    | 0.52 ᵇ                           | 0.21 ᵇ                 |
+| Ambiguity, then match score | 0.22                         | 0.16               | 0.19                               | 0.12                     | 0.26 ᵃ                           | 0.16 ᵃ                 |
+| Band × pattern              | 0.18                         | 0.11               | 0.095                              | 0.052                    | –                                | –                      |
+| Band × pattern × ambiguity  | 0.19                         | 0.11               | 0.12                               | 0.054                    | 0.47 ᵇ                           | 0.19 ᵇ                 |
 
 **Recall**
 
@@ -76,8 +76,8 @@
 | Score band                  | 0.32 (ref.)                  | 0.19 (ref.)        | 0.20                               | 0.13                     | –                                | –                      |
 | Band × ambiguity            | 0.32                         | 0.20               | 0.21                               | 0.13                     | –                                | –                      |
 | Ambiguity, then match score | 0.35                         | 0.21               | 0.19                               | 0.14                     | 0.32 ᵃ                           | 0.22 ᵃ                 |
-| Band × pattern              | 0.26                         | 0.16               | 0.12                               | 0.066                    | –                                | –                      |
-| Band × pattern × ambiguity  | 0.26                         | 0.17               | 0.13                               | 0.073                    | 0.55 ᵇ                           | 0.29 ᵇ                 |
+| Band × pattern              | 0.25                         | 0.16               | 0.12                               | 0.065                    | –                                | –                      |
+| Band × pattern × ambiguity  | 0.27                         | 0.17               | 0.13                               | 0.071                    | 0.57 ᵇ                           | 0.30 ᵇ                 |
 
 ## Supplementary Table S1. Fitted linkage model: m- and u-probabilities and match weights
 
@@ -128,120 +128,120 @@
 
 | Design                                      | 1,000 pairs   | 10,000 pairs   | 5%     | 10%    |
 |:--------------------------------------------|:--------------|:---------------|:-------|:-------|
-| Score band (current practice)               | 0.072         | −0.004         | 0.002  | 0.006  |
-| Band × ambiguity                            | 0.017         | 0.012          | 0.003  | 0.001  |
-| Ambiguity, then match score                 | −0.005        | 0.002          | −0.008 | 0.005  |
-| Ambiguity first, equal budget per level     | −0.033        | −0.012         | 0.003  | 0.007  |
-| Band × pattern                              | 0.018         | 0.001          | 0.006  | 0.010  |
-| Band × pattern × ambiguity                  | −0.010        | 0.009          | 0.002  | 0.004  |
-| Band × pattern × ambiguity, target margins  | −0.046        | −0.029         | −0.012 | −0.009 |
-| Neyman ceiling: score band                  | 0.000         | −0.009         | −0.008 | −0.001 |
-| Neyman ceiling: band × ambiguity            | −0.057        | −0.014         | 0.004  | 0.001  |
-| Neyman ceiling: ambiguity, then match score | 0.015         | 0.006          | −0.006 | −0.003 |
-| Neyman ceiling: band × pattern              | −0.007        | 0.003          | −0.002 | 0.001  |
-| Neyman ceiling: band × pattern × ambiguity  | −0.037        | −0.007         | 0.003  | 0.000  |
+| Score band (current practice)               | 0.056         | −0.001         | 0.000  | 0.005  |
+| Band × ambiguity                            | 0.015         | 0.009          | 0.002  | 0.001  |
+| Ambiguity, then match score                 | −0.014        | 0.002          | −0.007 | 0.005  |
+| Ambiguity first, equal budget per level     | −0.029        | −0.008         | 0.002  | 0.006  |
+| Band × pattern                              | 0.022         | −0.001         | 0.005  | 0.010  |
+| Band × pattern × ambiguity                  | −0.006        | 0.008          | −0.002 | 0.002  |
+| Band × pattern × ambiguity, target margins  | −0.044        | −0.026         | −0.008 | −0.009 |
+| Neyman ceiling: score band                  | −0.005        | −0.008         | −0.007 | −0.001 |
+| Neyman ceiling: band × ambiguity            | −0.053        | −0.013         | 0.004  | 0.001  |
+| Neyman ceiling: ambiguity, then match score | 0.011         | 0.002          | −0.006 | −0.003 |
+| Neyman ceiling: band × pattern              | −0.013        | 0.002          | −0.002 | 0.002  |
+| Neyman ceiling: band × pattern × ambiguity  | −0.033        | −0.008         | 0.002  | 0.001  |
 
 ## Supplementary Table S4b. Bias (pp), precision (0.5)
 
 | Design                                      | 1,000 pairs   | 10,000 pairs   | 5%     | 10%    |
 |:--------------------------------------------|:--------------|:---------------|:-------|:-------|
-| Score band (current practice)               | 0.025         | −0.000         | 0.001  | 0.002  |
-| Band × ambiguity                            | 0.013         | 0.016          | −0.008 | −0.000 |
-| Ambiguity, then match score                 | 0.083         | 0.009          | 0.005  | 0.004  |
-| Ambiguity first, equal budget per level     | −0.070        | −0.024         | 0.010  | 0.001  |
-| Band × pattern                              | −0.052        | −0.076         | −0.056 | −0.030 |
-| Band × pattern × ambiguity                  | −0.006        | −0.070         | −0.072 | −0.052 |
-| Band × pattern × ambiguity, target margins  | −0.041        | −0.071         | −0.050 | −0.049 |
-| Neyman ceiling: score band                  | 0.025         | 0.009          | −0.005 | 0.002  |
-| Neyman ceiling: band × ambiguity            | −0.070        | −0.010         | 0.002  | 0.006  |
-| Neyman ceiling: ambiguity, then match score | 0.020         | 0.003          | −0.011 | −0.004 |
-| Neyman ceiling: band × pattern              | −0.021        | −0.012         | −0.012 | −0.003 |
-| Neyman ceiling: band × pattern × ambiguity  | −0.072        | −0.027         | −0.013 | −0.003 |
+| Score band (current practice)               | 0.018         | −0.002         | 0.001  | 0.003  |
+| Band × ambiguity                            | 0.018         | 0.015          | −0.008 | −0.001 |
+| Ambiguity, then match score                 | 0.049         | 0.009          | 0.006  | 0.005  |
+| Ambiguity first, equal budget per level     | −0.060        | −0.024         | 0.008  | 0.000  |
+| Band × pattern                              | 0.002         | 0.001          | 0.000  | 0.003  |
+| Band × pattern × ambiguity                  | 0.019         | 0.009          | 0.003  | 0.002  |
+| Band × pattern × ambiguity, target margins  | 0.029         | −0.005         | 0.000  | −0.010 |
+| Neyman ceiling: score band                  | 0.023         | 0.010          | −0.004 | 0.002  |
+| Neyman ceiling: band × ambiguity            | −0.071        | −0.013         | 0.001  | 0.007  |
+| Neyman ceiling: ambiguity, then match score | 0.020         | 0.001          | −0.009 | −0.004 |
+| Neyman ceiling: band × pattern              | 0.020         | 0.004          | 0.001  | 0.001  |
+| Neyman ceiling: band × pattern × ambiguity  | −0.066        | −0.004         | 0.002  | 0.003  |
 
 ## Supplementary Table S4c. Bias (pp), recall (0.5)
 
 | Design                                      | 1,000 pairs   | 10,000 pairs   | 5%     | 10%    |
 |:--------------------------------------------|:--------------|:---------------|:-------|:-------|
-| Score band (current practice)               | −0.089        | 0.000          | 0.002  | −0.007 |
-| Band × ambiguity                            | 0.003         | −0.006         | −0.010 | −0.002 |
-| Ambiguity, then match score                 | 0.082         | 0.004          | 0.020  | −0.005 |
-| Ambiguity first, equal budget per level     | 0.012         | −0.003         | 0.005  | −0.014 |
-| Band × pattern                              | −0.036        | −0.022         | −0.023 | −0.023 |
-| Band × pattern × ambiguity                  | 0.028         | −0.032         | −0.019 | −0.020 |
-| Band × pattern × ambiguity, target margins  | 0.075         | 0.043          | 0.015  | 0.006  |
-| Neyman ceiling: score band                  | 0.030         | 0.025          | 0.012  | 0.003  |
-| Neyman ceiling: band × ambiguity            | 0.055         | 0.017          | −0.006 | 0.004  |
-| Neyman ceiling: ambiguity, then match score | −0.002        | −0.006         | 0.003  | 0.002  |
-| Neyman ceiling: band × pattern              | 0.036         | −0.002         | 0.002  | −0.003 |
-| Neyman ceiling: band × pattern × ambiguity  | 0.013         | 0.010          | −0.007 | 0.001  |
+| Score band (current practice)               | −0.083        | 0.002          | 0.002  | −0.008 |
+| Band × ambiguity                            | −0.002        | −0.002         | −0.010 | −0.003 |
+| Ambiguity, then match score                 | 0.086         | 0.006          | 0.020  | −0.005 |
+| Ambiguity first, equal budget per level     | 0.013         | −0.004         | 0.004  | −0.012 |
+| Band × pattern                              | −0.033        | 0.003          | −0.011 | −0.016 |
+| Band × pattern × ambiguity                  | 0.041         | −0.007         | 0.007  | −0.003 |
+| Band × pattern × ambiguity, target margins  | 0.13          | 0.050          | 0.018  | 0.010  |
+| Neyman ceiling: score band                  | 0.036         | 0.026          | 0.010  | 0.004  |
+| Neyman ceiling: band × ambiguity            | 0.046         | 0.014          | −0.007 | 0.004  |
+| Neyman ceiling: ambiguity, then match score | 0.000         | −0.004         | 0.005  | 0.003  |
+| Neyman ceiling: band × pattern              | 0.047         | 0.000          | 0.004  | −0.002 |
+| Neyman ceiling: band × pattern × ambiguity  | 0.008         | 0.012          | −0.003 | 0.000  |
 
 ## Supplementary Table S5a. RMSE (pp), overall true-match proportion
 
 | Design                                      | 1,000 pairs   | 10,000 pairs   | 5%    | 10%   |
 |:--------------------------------------------|:--------------|:---------------|:------|:------|
-| Score band (current practice)               | 0.63          | 0.19           | 0.12  | 0.081 |
-| Band × ambiguity                            | 0.60          | 0.19           | 0.12  | 0.081 |
-| Ambiguity, then match score                 | 0.64          | 0.20           | 0.13  | 0.077 |
-| Ambiguity first, equal budget per level     | 0.62          | 0.20           | 0.13  | 0.087 |
-| Band × pattern                              | 0.56          | 0.15           | 0.095 | 0.060 |
-| Band × pattern × ambiguity                  | 0.61          | 0.15           | 0.092 | 0.063 |
-| Band × pattern × ambiguity, target margins  | 0.81          | 0.33           | 0.18  | 0.10  |
-| Neyman ceiling: score band                  | 0.45          | 0.13           | 0.084 | 0.053 |
-| Neyman ceiling: band × ambiguity            | 0.42          | 0.13           | 0.084 | 0.057 |
-| Neyman ceiling: ambiguity, then match score | 0.41          | 0.12           | 0.087 | 0.058 |
-| Neyman ceiling: band × pattern              | 0.34          | 0.079          | 0.040 | 0.024 |
-| Neyman ceiling: band × pattern × ambiguity  | 0.40          | 0.081          | 0.044 | 0.023 |
+| Score band (current practice)               | 0.62          | 0.18           | 0.11  | 0.081 |
+| Band × ambiguity                            | 0.59          | 0.19           | 0.12  | 0.081 |
+| Ambiguity, then match score                 | 0.63          | 0.20           | 0.13  | 0.075 |
+| Ambiguity first, equal budget per level     | 0.60          | 0.19           | 0.13  | 0.087 |
+| Band × pattern                              | 0.56          | 0.15           | 0.095 | 0.058 |
+| Band × pattern × ambiguity                  | 0.61          | 0.15           | 0.089 | 0.061 |
+| Band × pattern × ambiguity, target margins  | 0.80          | 0.34           | 0.18  | 0.11  |
+| Neyman ceiling: score band                  | 0.44          | 0.13           | 0.083 | 0.054 |
+| Neyman ceiling: band × ambiguity            | 0.42          | 0.13           | 0.083 | 0.057 |
+| Neyman ceiling: ambiguity, then match score | 0.41          | 0.11           | 0.084 | 0.057 |
+| Neyman ceiling: band × pattern              | 0.33          | 0.077          | 0.039 | 0.024 |
+| Neyman ceiling: band × pattern × ambiguity  | 0.38          | 0.080          | 0.042 | 0.022 |
 
 ## Supplementary Table S5b. RMSE (pp), precision (0.5)
 
 | Design                                      | 1,000 pairs   | 10,000 pairs   | 5%    | 10%   |
 |:--------------------------------------------|:--------------|:---------------|:------|:------|
-| Score band (current practice)               | 0.73          | 0.23           | 0.15  | 0.11  |
-| Band × ambiguity                            | 0.76          | 0.24           | 0.14  | 0.10  |
-| Ambiguity, then match score                 | 0.72          | 0.23           | 0.16  | 0.10  |
-| Ambiguity first, equal budget per level     | 0.80          | 0.26           | 0.15  | 0.11  |
-| Band × pattern                              | 0.69          | 0.20           | 0.13  | 0.084 |
-| Band × pattern × ambiguity                  | 0.83          | 0.20           | 0.13  | 0.092 |
-| Band × pattern × ambiguity, target margins  | 1.20          | 0.52           | 0.21  | 0.098 |
-| Neyman ceiling: score band                  | 0.59          | 0.19           | 0.11  | 0.073 |
-| Neyman ceiling: band × ambiguity            | 0.60          | 0.19           | 0.11  | 0.081 |
-| Neyman ceiling: ambiguity, then match score | 0.56          | 0.19           | 0.12  | 0.084 |
-| Neyman ceiling: band × pattern              | 0.46          | 0.097          | 0.054 | 0.030 |
-| Neyman ceiling: band × pattern × ambiguity  | 0.60          | 0.12           | 0.055 | 0.029 |
+| Score band (current practice)               | 0.75          | 0.23           | 0.15  | 0.10  |
+| Band × ambiguity                            | 0.73          | 0.24           | 0.14  | 0.10  |
+| Ambiguity, then match score                 | 0.72          | 0.22           | 0.16  | 0.10  |
+| Ambiguity first, equal budget per level     | 0.77          | 0.26           | 0.16  | 0.11  |
+| Band × pattern                              | 0.71          | 0.18           | 0.11  | 0.079 |
+| Band × pattern × ambiguity                  | 0.78          | 0.19           | 0.11  | 0.075 |
+| Band × pattern × ambiguity, target margins  | 1.10          | 0.47           | 0.19  | 0.082 |
+| Neyman ceiling: score band                  | 0.60          | 0.19           | 0.11  | 0.073 |
+| Neyman ceiling: band × ambiguity            | 0.60          | 0.19           | 0.11  | 0.082 |
+| Neyman ceiling: ambiguity, then match score | 0.56          | 0.19           | 0.12  | 0.086 |
+| Neyman ceiling: band × pattern              | 0.46          | 0.095          | 0.052 | 0.030 |
+| Neyman ceiling: band × pattern × ambiguity  | 0.60          | 0.12           | 0.054 | 0.028 |
 
 ## Supplementary Table S5c. RMSE (pp), recall (0.5)
 
 | Design                                      | 1,000 pairs   | 10,000 pairs   | 5%    | 10%   |
 |:--------------------------------------------|:--------------|:---------------|:------|:------|
-| Score band (current practice)               | 1.04          | 0.32           | 0.19  | 0.15  |
-| Band × ambiguity                            | 1.02          | 0.32           | 0.20  | 0.14  |
-| Ambiguity, then match score                 | 1.09          | 0.35           | 0.21  | 0.13  |
-| Ambiguity first, equal budget per level     | 1.05          | 0.32           | 0.22  | 0.15  |
-| Band × pattern                              | 0.96          | 0.26           | 0.16  | 0.10  |
-| Band × pattern × ambiguity                  | 1.03          | 0.26           | 0.17  | 0.10  |
-| Band × pattern × ambiguity, target margins  | 1.31          | 0.55           | 0.29  | 0.19  |
-| Neyman ceiling: score band                  | 0.72          | 0.20           | 0.13  | 0.091 |
-| Neyman ceiling: band × ambiguity            | 0.66          | 0.21           | 0.13  | 0.088 |
-| Neyman ceiling: ambiguity, then match score | 0.65          | 0.19           | 0.14  | 0.088 |
-| Neyman ceiling: band × pattern              | 0.57          | 0.12           | 0.066 | 0.041 |
-| Neyman ceiling: band × pattern × ambiguity  | 0.61          | 0.13           | 0.073 | 0.037 |
+| Score band (current practice)               | 1.03          | 0.32           | 0.19  | 0.15  |
+| Band × ambiguity                            | 1.04          | 0.32           | 0.20  | 0.14  |
+| Ambiguity, then match score                 | 1.08          | 0.35           | 0.21  | 0.13  |
+| Ambiguity first, equal budget per level     | 1.03          | 0.32           | 0.22  | 0.15  |
+| Band × pattern                              | 0.96          | 0.25           | 0.16  | 0.10  |
+| Band × pattern × ambiguity                  | 1.05          | 0.27           | 0.17  | 0.098 |
+| Band × pattern × ambiguity, target margins  | 1.38          | 0.57           | 0.30  | 0.20  |
+| Neyman ceiling: score band                  | 0.71          | 0.20           | 0.13  | 0.090 |
+| Neyman ceiling: band × ambiguity            | 0.67          | 0.21           | 0.13  | 0.086 |
+| Neyman ceiling: ambiguity, then match score | 0.64          | 0.19           | 0.14  | 0.086 |
+| Neyman ceiling: band × pattern              | 0.57          | 0.12           | 0.065 | 0.039 |
+| Neyman ceiling: band × pattern × ambiguity  | 0.61          | 0.13           | 0.071 | 0.036 |
 
 ## Supplementary Table S5d. RMSE (pp), most ambiguous level
 
 | Design                                      | 1,000 pairs   | 10,000 pairs   | 5%    | 10%   |
 |:--------------------------------------------|:--------------|:---------------|:------|:------|
-| Score band (current practice)               | 1.13          | 0.36           | 0.21  | 0.16  |
-| Band × ambiguity                            | 1.12          | 0.34           | 0.22  | 0.16  |
+| Score band (current practice)               | 1.12          | 0.35           | 0.21  | 0.16  |
+| Band × ambiguity                            | 1.11          | 0.34           | 0.22  | 0.16  |
 | Ambiguity, then match score                 | 1.13          | 0.34           | 0.22  | 0.14  |
-| Ambiguity first, equal budget per level     | 1.01          | 0.35           | 0.24  | 0.15  |
-| Band × pattern                              | 1.02          | 0.27           | 0.19  | 0.11  |
-| Band × pattern × ambiguity                  | 1.06          | 0.29           | 0.17  | 0.12  |
-| Band × pattern × ambiguity, target margins  | 1.01          | 0.39           | 0.27  | 0.21  |
-| Neyman ceiling: score band                  | 0.77          | 0.22           | 0.14  | 0.089 |
-| Neyman ceiling: band × ambiguity            | 0.75          | 0.21           | 0.15  | 0.11  |
-| Neyman ceiling: ambiguity, then match score | 0.77          | 0.21           | 0.14  | 0.096 |
-| Neyman ceiling: band × pattern              | 0.64          | 0.14           | 0.078 | 0.046 |
-| Neyman ceiling: band × pattern × ambiguity  | 0.75          | 0.16           | 0.075 | 0.044 |
+| Ambiguity first, equal budget per level     | 1.01          | 0.34           | 0.24  | 0.16  |
+| Band × pattern                              | 1.04          | 0.26           | 0.19  | 0.11  |
+| Band × pattern × ambiguity                  | 1.05          | 0.28           | 0.16  | 0.11  |
+| Band × pattern × ambiguity, target margins  | 0.97          | 0.40           | 0.27  | 0.21  |
+| Neyman ceiling: score band                  | 0.76          | 0.21           | 0.14  | 0.090 |
+| Neyman ceiling: band × ambiguity            | 0.76          | 0.21           | 0.15  | 0.11  |
+| Neyman ceiling: ambiguity, then match score | 0.76          | 0.21           | 0.14  | 0.096 |
+| Neyman ceiling: band × pattern              | 0.64          | 0.14           | 0.075 | 0.043 |
+| Neyman ceiling: band × pattern × ambiguity  | 0.74          | 0.16           | 0.075 | 0.042 |
 
 ## Supplementary Table S5e. RMSE (pp), precision (0.9)
 
@@ -250,146 +250,146 @@
 | Score band (current practice)               | 0.60          | 0.19           | 0.12  | 0.085 |
 | Band × ambiguity                            | 0.61          | 0.18           | 0.12  | 0.081 |
 | Ambiguity, then match score                 | 0.57          | 0.19           | 0.13  | 0.080 |
-| Ambiguity first, equal budget per level     | 0.61          | 0.20           | 0.12  | 0.087 |
-| Band × pattern                              | 0.55          | 0.14           | 0.090 | 0.064 |
-| Band × pattern × ambiguity                  | 0.59          | 0.15           | 0.083 | 0.061 |
-| Band × pattern × ambiguity, target margins  | 1.02          | 0.42           | 0.16  | 0.078 |
-| Neyman ceiling: score band                  | 0.53          | 0.17           | 0.10  | 0.069 |
-| Neyman ceiling: band × ambiguity            | 0.57          | 0.16           | 0.11  | 0.073 |
+| Ambiguity first, equal budget per level     | 0.60          | 0.20           | 0.12  | 0.086 |
+| Band × pattern                              | 0.55          | 0.14           | 0.089 | 0.064 |
+| Band × pattern × ambiguity                  | 0.59          | 0.15           | 0.082 | 0.061 |
+| Band × pattern × ambiguity, target margins  | 1.04          | 0.41           | 0.16  | 0.079 |
+| Neyman ceiling: score band                  | 0.52          | 0.17           | 0.10  | 0.069 |
+| Neyman ceiling: band × ambiguity            | 0.57          | 0.16           | 0.10  | 0.072 |
 | Neyman ceiling: ambiguity, then match score | 0.52          | 0.16           | 0.11  | 0.077 |
-| Neyman ceiling: band × pattern              | 0.42          | 0.083          | 0.047 | 0.026 |
-| Neyman ceiling: band × pattern × ambiguity  | 0.55          | 0.098          | 0.046 | 0.025 |
+| Neyman ceiling: band × pattern              | 0.41          | 0.082          | 0.046 | 0.025 |
+| Neyman ceiling: band × pattern × ambiguity  | 0.55          | 0.097          | 0.046 | 0.025 |
 
 ## Supplementary Table S5f. RMSE (pp), recall (0.9)
 
 | Design                                      | 1,000 pairs   | 10,000 pairs   | 5%    | 10%   |
 |:--------------------------------------------|:--------------|:---------------|:------|:------|
-| Score band (current practice)               | 1.04          | 0.33           | 0.20  | 0.15  |
-| Band × ambiguity                            | 1.07          | 0.33           | 0.21  | 0.14  |
-| Ambiguity, then match score                 | 1.11          | 0.35           | 0.21  | 0.13  |
-| Ambiguity first, equal budget per level     | 1.09          | 0.33           | 0.24  | 0.16  |
-| Band × pattern                              | 1.00          | 0.26           | 0.17  | 0.10  |
-| Band × pattern × ambiguity                  | 1.04          | 0.26           | 0.16  | 0.11  |
-| Band × pattern × ambiguity, target margins  | 1.33          | 0.56           | 0.30  | 0.19  |
-| Neyman ceiling: score band                  | 0.71          | 0.21           | 0.13  | 0.089 |
-| Neyman ceiling: band × ambiguity            | 0.69          | 0.22           | 0.13  | 0.089 |
-| Neyman ceiling: ambiguity, then match score | 0.67          | 0.18           | 0.14  | 0.090 |
-| Neyman ceiling: band × pattern              | 0.56          | 0.13           | 0.068 | 0.041 |
-| Neyman ceiling: band × pattern × ambiguity  | 0.63          | 0.13           | 0.074 | 0.038 |
+| Score band (current practice)               | 1.04          | 0.31           | 0.19  | 0.14  |
+| Band × ambiguity                            | 1.05          | 0.33           | 0.21  | 0.14  |
+| Ambiguity, then match score                 | 1.10          | 0.35           | 0.21  | 0.13  |
+| Ambiguity first, equal budget per level     | 1.05          | 0.33           | 0.23  | 0.15  |
+| Band × pattern                              | 1.00          | 0.25           | 0.16  | 0.10  |
+| Band × pattern × ambiguity                  | 1.06          | 0.26           | 0.16  | 0.10  |
+| Band × pattern × ambiguity, target margins  | 1.32          | 0.56           | 0.30  | 0.19  |
+| Neyman ceiling: score band                  | 0.69          | 0.21           | 0.13  | 0.090 |
+| Neyman ceiling: band × ambiguity            | 0.69          | 0.21           | 0.13  | 0.088 |
+| Neyman ceiling: ambiguity, then match score | 0.67          | 0.18           | 0.14  | 0.089 |
+| Neyman ceiling: band × pattern              | 0.53          | 0.12           | 0.066 | 0.040 |
+| Neyman ceiling: band × pattern × ambiguity  | 0.61          | 0.13           | 0.072 | 0.036 |
 
 ## Supplementary Table S6. Mean number of pairs reviewed in each score band, 10,000 pairs
 
 | Design                                      | b1   | b2   | b3   | b4   | b5   | b6   | b7   | b8   | b9   | b10   |
 |:--------------------------------------------|:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|:------|
 | Score band (current practice)               | 1176 | 896  | 1076 | 854  | 998  | 1004 | 996  | 1000 | 1000 | 1000  |
-| Band × ambiguity                            | 1174 | 897  | 1075 | 855  | 1000 | 1006 | 996  | 998  | 1000 | 999   |
-| Ambiguity, then match score                 | 1176 | 894  | 1076 | 854  | 998  | 1006 | 996  | 1002 | 1001 | 998   |
-| Ambiguity first, equal budget per level     | 1172 | 894  | 1074 | 854  | 1002 | 1013 | 994  | 1000 | 998  | 999   |
-| Band × pattern                              | 1153 | 875  | 1055 | 847  | 999  | 1027 | 1034 | 1025 | 1011 | 974   |
-| Band × pattern × ambiguity                  | 1172 | 896  | 1074 | 855  | 998  | 1008 | 997  | 1002 | 999  | 999   |
-| Band × pattern × ambiguity, target margins  | 128  | 186  | 317  | 378  | 525  | 1902 | 1444 | 1689 | 2181 | 1250  |
-| Neyman ceiling: score band                  | 172  | 374  | 602  | 608  | 1547 | 3775 | 1869 | 769  | 151  | 133   |
-| Neyman ceiling: band × ambiguity            | 173  | 379  | 604  | 611  | 1518 | 3809 | 1868 | 774  | 145  | 119   |
-| Neyman ceiling: ambiguity, then match score | 275  | 362  | 596  | 660  | 1613 | 3393 | 1946 | 803  | 260  | 93    |
-| Neyman ceiling: band × pattern              | 113  | 170  | 336  | 537  | 1532 | 4365 | 1611 | 792  | 364  | 180   |
-| Neyman ceiling: band × pattern × ambiguity  | 128  | 208  | 369  | 573  | 1488 | 4161 | 1672 | 809  | 377  | 215   |
+| Band × ambiguity                            | 1175 | 897  | 1075 | 855  | 1000 | 1005 | 996  | 998  | 1000 | 999   |
+| Ambiguity, then match score                 | 1176 | 894  | 1075 | 853  | 998  | 1007 | 996  | 1002 | 1001 | 998   |
+| Ambiguity first, equal budget per level     | 1172 | 894  | 1074 | 853  | 1002 | 1014 | 994  | 1000 | 998  | 999   |
+| Band × pattern                              | 1153 | 875  | 1056 | 850  | 997  | 1025 | 1031 | 1026 | 1011 | 976   |
+| Band × pattern × ambiguity                  | 1172 | 896  | 1075 | 855  | 998  | 1007 | 997  | 1002 | 999  | 999   |
+| Band × pattern × ambiguity, target margins  | 128  | 186  | 317  | 378  | 531  | 1808 | 1465 | 1713 | 2203 | 1271  |
+| Neyman ceiling: score band                  | 174  | 378  | 608  | 614  | 1563 | 3711 | 1889 | 777  | 152  | 134   |
+| Neyman ceiling: band × ambiguity            | 174  | 383  | 611  | 619  | 1534 | 3741 | 1888 | 782  | 147  | 121   |
+| Neyman ceiling: ambiguity, then match score | 277  | 366  | 603  | 668  | 1632 | 3395 | 1890 | 812  | 263  | 94    |
+| Neyman ceiling: band × pattern              | 111  | 173  | 340  | 544  | 1557 | 4284 | 1642 | 802  | 365  | 182   |
+| Neyman ceiling: band × pattern × ambiguity  | 129  | 209  | 373  | 577  | 1502 | 4118 | 1686 | 814  | 377  | 215   |
 
 ## Supplementary Table S7. Maximum number of strata: RMSE (pp)
 
-| Budget      | Design                     | Max. strata               | Strata   | True-match proportion   | Precision   | Recall   |
-|:------------|:---------------------------|:--------------------------|:---------|:------------------------|:------------|:---------|
-| 1,000 pairs | Band × pattern             | max strata B/10 (default) | 100      | 0.56                    | 0.69        | 0.96     |
-| 1,000 pairs | Band × pattern             | max strata B/30           | 33       | 0.62                    | 0.79        | 1.02     |
-| 1,000 pairs | Band × pattern             | max strata B/5            | 200      | 0.53                    | 0.72        | 0.87     |
-| 1,000 pairs | Band × pattern × ambiguity | max strata B/10 (default) | 100      | 0.61                    | 0.83        | 1.03     |
-| 1,000 pairs | Band × pattern × ambiguity | max strata B/30           | 34       | 0.60                    | 0.78        | 1.04     |
-| 1,000 pairs | Band × pattern × ambiguity | max strata B/5            | 200      | 0.60                    | 0.82        | 0.93     |
-| 5%          | Band × pattern             | max strata B/10 (default) | 2253     | 0.095                   | 0.13        | 0.16     |
-| 5%          | Band × pattern             | max strata B/30           | 751      | 0.11                    | 0.12        | 0.17     |
-| 5%          | Band × pattern             | max strata B/5            | 2827     | 0.100                   | 0.13        | 0.17     |
-| 5%          | Band × pattern × ambiguity | max strata B/10 (default) | 2253     | 0.092                   | 0.13        | 0.17     |
-| 5%          | Band × pattern × ambiguity | max strata B/30           | 751      | 0.12                    | 0.13        | 0.19     |
-| 5%          | Band × pattern × ambiguity | max strata B/5            | 4507     | 0.090                   | 0.15        | 0.16     |
+| Budget      | Design                     | Max. strata               | Strata   | RMSE (pp), true-match proportion   | RMSE (pp), precision   | RMSE (pp), recall   |
+|:------------|:---------------------------|:--------------------------|:---------|:-----------------------------------|:-----------------------|:--------------------|
+| 1,000 pairs | Band × pattern             | max strata B/10 (default) | 100      | 0.56                               | 0.71                   | 0.96                |
+| 1,000 pairs | Band × pattern             | max strata B/30           | 33       | 0.60                               | 0.77                   | 0.99                |
+| 1,000 pairs | Band × pattern             | max strata B/5            | 200      | 0.52                               | 0.74                   | 0.89                |
+| 1,000 pairs | Band × pattern × ambiguity | max strata B/10 (default) | 100      | 0.61                               | 0.78                   | 1.05                |
+| 1,000 pairs | Band × pattern × ambiguity | max strata B/30           | 37       | 0.59                               | 0.72                   | 1.01                |
+| 1,000 pairs | Band × pattern × ambiguity | max strata B/5            | 200      | 0.59                               | 0.79                   | 0.96                |
+| 5%          | Band × pattern             | max strata B/10 (default) | 2253     | 0.095                              | 0.11                   | 0.16                |
+| 5%          | Band × pattern             | max strata B/30           | 751      | 0.10                               | 0.13                   | 0.17                |
+| 5%          | Band × pattern             | max strata B/5            | 3022     | 0.095                              | 0.11                   | 0.16                |
+| 5%          | Band × pattern × ambiguity | max strata B/10 (default) | 2253     | 0.089                              | 0.11                   | 0.17                |
+| 5%          | Band × pattern × ambiguity | max strata B/30           | 751      | 0.11                               | 0.13                   | 0.19                |
+| 5%          | Band × pattern × ambiguity | max strata B/5            | 4507     | 0.087                              | 0.11                   | 0.15                |
 
 ## Supplementary Table S8a. Coverage, overall true-match proportion
 
 | Design                                      | 1,000 pairs   | 10,000 pairs   | 5%   | 10%   |
 |:--------------------------------------------|:--------------|:---------------|:-----|:------|
-| Score band (current practice)               | 0.95          | 0.95           | 0.96 | 0.96  |
-| Band × ambiguity                            | 0.95          | 0.95           | 0.98 | 0.95  |
-| Ambiguity, then match score                 | 0.93          | 0.94           | 0.93 | 0.97  |
-| Ambiguity first, equal budget per level     | 0.96          | 0.95           | 0.94 | 0.95  |
-| Band × pattern                              | 0.95          | 0.95           | 0.95 | 0.97  |
-| Band × pattern × ambiguity                  | 0.96          | 0.97           | 0.97 | 0.96  |
-| Band × pattern × ambiguity, target margins  | 0.95          | 0.95           | 0.94 | 0.96  |
-| Neyman ceiling: score band                  | 0.92          | 0.96           | 0.95 | 0.96  |
-| Neyman ceiling: band × ambiguity            | 0.95          | 0.95           | 0.92 | 0.92  |
-| Neyman ceiling: ambiguity, then match score | 0.97          | 0.98           | 0.94 | 0.93  |
-| Neyman ceiling: band × pattern              | 0.97          | 0.92           | 0.95 | 0.93  |
-| Neyman ceiling: band × pattern × ambiguity  | 0.95          | 0.95           | 0.94 | 0.95  |
+| Score band (current practice)               | 0.96          | 0.95           | 0.97 | 0.96  |
+| Band × ambiguity                            | 0.97          | 0.96           | 0.97 | 0.95  |
+| Ambiguity, then match score                 | 0.94          | 0.92           | 0.93 | 0.97  |
+| Ambiguity first, equal budget per level     | 0.96          | 0.94           | 0.94 | 0.95  |
+| Band × pattern                              | 0.96          | 0.95           | 0.95 | 0.97  |
+| Band × pattern × ambiguity                  | 0.96          | 0.96           | 0.96 | 0.96  |
+| Band × pattern × ambiguity, target margins  | 0.96          | 0.95           | 0.93 | 0.95  |
+| Neyman ceiling: score band                  | 0.94          | 0.96           | 0.95 | 0.95  |
+| Neyman ceiling: band × ambiguity            | 0.95          | 0.94           | 0.93 | 0.92  |
+| Neyman ceiling: ambiguity, then match score | 0.95          | 0.98           | 0.95 | 0.94  |
+| Neyman ceiling: band × pattern              | 0.97          | 0.93           | 0.93 | 0.94  |
+| Neyman ceiling: band × pattern × ambiguity  | 0.97          | 0.94           | 0.95 | 0.93  |
 
 ## Supplementary Table S8b. Coverage, precision (0.5)
 
 | Design                                      | 1,000 pairs   | 10,000 pairs   | 5%   | 10%   |
 |:--------------------------------------------|:--------------|:---------------|:-----|:------|
-| Score band (current practice)               | 0.93          | 0.95           | 0.95 | 0.96  |
-| Band × ambiguity                            | 0.95          | 0.96           | 0.97 | 0.95  |
-| Ambiguity, then match score                 | 0.93          | 0.97           | 0.95 | 0.97  |
-| Ambiguity first, equal budget per level     | 0.94          | 0.92           | 0.94 | 0.95  |
-| Band × pattern                              | 0.95          | 0.91           | 0.90 | 0.91  |
-| Band × pattern × ambiguity                  | 0.90          | 0.97           | 0.92 | 0.89  |
-| Band × pattern × ambiguity, target margins  | 0.90          | 0.86           | 0.92 | 0.90  |
+| Score band (current practice)               | 0.92          | 0.94           | 0.95 | 0.96  |
+| Band × ambiguity                            | 0.94          | 0.95           | 0.97 | 0.95  |
+| Ambiguity, then match score                 | 0.92          | 0.97           | 0.94 | 0.97  |
+| Ambiguity first, equal budget per level     | 0.92          | 0.92           | 0.93 | 0.95  |
+| Band × pattern                              | 0.95          | 0.94           | 0.95 | 0.91  |
+| Band × pattern × ambiguity                  | 0.91          | 0.96           | 0.98 | 0.93  |
+| Band × pattern × ambiguity, target margins  | 0.87          | 0.80           | 0.91 | 0.95  |
 | Neyman ceiling: score band                  | 0.91          | 0.95           | 0.96 | 0.97  |
-| Neyman ceiling: band × ambiguity            | 0.93          | 0.94           | 0.97 | 0.93  |
-| Neyman ceiling: ambiguity, then match score | 0.92          | 0.93           | 0.96 | 0.92  |
-| Neyman ceiling: band × pattern              | 0.95          | 0.94           | 0.95 | 0.96  |
-| Neyman ceiling: band × pattern × ambiguity  | 0.93          | 0.94           | 0.96 | 0.95  |
+| Neyman ceiling: band × ambiguity            | 0.93          | 0.93           | 0.95 | 0.93  |
+| Neyman ceiling: ambiguity, then match score | 0.93          | 0.93           | 0.95 | 0.93  |
+| Neyman ceiling: band × pattern              | 0.95          | 0.94           | 0.95 | 0.94  |
+| Neyman ceiling: band × pattern × ambiguity  | 0.94          | 0.95           | 0.96 | 0.92  |
 
 ## Supplementary Table S8c. Coverage, recall (0.5)
 
 | Design                                      | 1,000 pairs   | 10,000 pairs   | 5%   | 10%   |
 |:--------------------------------------------|:--------------|:---------------|:-----|:------|
-| Score band (current practice)               | 0.94          | 0.97           | 0.97 | 0.96  |
-| Band × ambiguity                            | 0.96          | 0.95           | 0.98 | 0.96  |
-| Ambiguity, then match score                 | 0.94          | 0.91           | 0.94 | 0.98  |
-| Ambiguity first, equal budget per level     | 0.96          | 0.95           | 0.95 | 0.93  |
-| Band × pattern                              | 0.95          | 0.96           | 0.94 | 0.95  |
-| Band × pattern × ambiguity                  | 0.95          | 0.96           | 0.93 | 0.97  |
-| Band × pattern × ambiguity, target margins  | 0.95          | 0.93           | 0.95 | 0.95  |
-| Neyman ceiling: score band                  | 0.91          | 0.96           | 0.95 | 0.93  |
-| Neyman ceiling: band × ambiguity            | 0.94          | 0.93           | 0.95 | 0.95  |
-| Neyman ceiling: ambiguity, then match score | 0.94          | 0.98           | 0.94 | 0.97  |
-| Neyman ceiling: band × pattern              | 0.96          | 0.93           | 0.97 | 0.93  |
-| Neyman ceiling: band × pattern × ambiguity  | 0.96          | 0.96           | 0.94 | 0.96  |
+| Score band (current practice)               | 0.95          | 0.96           | 0.97 | 0.95  |
+| Band × ambiguity                            | 0.95          | 0.96           | 0.97 | 0.95  |
+| Ambiguity, then match score                 | 0.93          | 0.92           | 0.93 | 0.97  |
+| Ambiguity first, equal budget per level     | 0.95          | 0.95           | 0.95 | 0.93  |
+| Band × pattern                              | 0.95          | 0.96           | 0.96 | 0.95  |
+| Band × pattern × ambiguity                  | 0.95          | 0.96           | 0.94 | 0.97  |
+| Band × pattern × ambiguity, target margins  | 0.94          | 0.94           | 0.94 | 0.95  |
+| Neyman ceiling: score band                  | 0.91          | 0.94           | 0.95 | 0.93  |
+| Neyman ceiling: band × ambiguity            | 0.94          | 0.94           | 0.95 | 0.95  |
+| Neyman ceiling: ambiguity, then match score | 0.94          | 0.97           | 0.93 | 0.96  |
+| Neyman ceiling: band × pattern              | 0.96          | 0.95           | 0.96 | 0.94  |
+| Neyman ceiling: band × pattern × ambiguity  | 0.96          | 0.96           | 0.94 | 0.95  |
 
 ## Supplementary Table S9. Reviewer error: bias (pp) and coverage of 95% intervals
 
 | Budget       | Design                        | Reviewer error           | Bias, true-match proportion   | P bias   | R bias   | P cov.   | R cov.   |
 |:-------------|:------------------------------|:-------------------------|:------------------------------|:---------|:---------|:---------|:---------|
-| 1,000 pairs  | Score band (current practice) | none                     | 0.04                          | −0.00    | −0.07    | 0.92     | 0.95     |
-| 1,000 pairs  | Score band (current practice) | 5% uniform               | 0.52                          | −4.77    | −5.34    | 0.01     | 0.01     |
-| 1,000 pairs  | Score band (current practice) | 5%, x3 in most ambiguous | 0.65                          | −7.90    | −8.40    | 0.00     | 0.00     |
-| 1,000 pairs  | Band × pattern                | none                     | 0.01                          | −0.01    | 0.04     | 0.91     | 0.95     |
-| 1,000 pairs  | Band × pattern                | 5% uniform               | 0.53                          | −4.72    | −5.27    | 0.02     | 0.01     |
-| 1,000 pairs  | Band × pattern                | 5%, x3 in most ambiguous | 0.67                          | −7.96    | −8.48    | 0.00     | 0.00     |
-| 1,000 pairs  | Band × pattern × ambiguity    | none                     | 0.02                          | −0.02    | −0.07    | 0.94     | 0.97     |
-| 1,000 pairs  | Band × pattern × ambiguity    | 5% uniform               | 0.57                          | −4.62    | −5.26    | 0.01     | 0.00     |
-| 1,000 pairs  | Band × pattern × ambiguity    | 5%, x3 in most ambiguous | 0.51                          | −8.21    | −8.46    | 0.00     | 0.00     |
-| 10,000 pairs | Score band (current practice) | none                     | −0.01                         | −0.01    | 0.01     | 0.98     | 0.94     |
+| 1,000 pairs  | Score band (current practice) | none                     | 0.02                          | −0.03    | −0.06    | 0.92     | 0.94     |
+| 1,000 pairs  | Score band (current practice) | 5% uniform               | 0.53                          | −4.77    | −5.36    | 0.01     | 0.01     |
+| 1,000 pairs  | Score band (current practice) | 5%, x3 in most ambiguous | 0.64                          | −7.90    | −8.40    | 0.00     | 0.00     |
+| 1,000 pairs  | Band × pattern                | none                     | 0.01                          | 0.06     | 0.05     | 0.91     | 0.94     |
+| 1,000 pairs  | Band × pattern                | 5% uniform               | 0.55                          | −4.65    | −5.28    | 0.03     | 0.01     |
+| 1,000 pairs  | Band × pattern                | 5%, x3 in most ambiguous | 0.68                          | −7.91    | −8.47    | 0.00     | 0.00     |
+| 1,000 pairs  | Band × pattern × ambiguity    | none                     | 0.04                          | −0.01    | −0.08    | 0.94     | 0.96     |
+| 1,000 pairs  | Band × pattern × ambiguity    | 5% uniform               | 0.53                          | −4.64    | −5.25    | 0.01     | 0.00     |
+| 1,000 pairs  | Band × pattern × ambiguity    | 5%, x3 in most ambiguous | 0.50                          | −8.19    | −8.40    | 0.00     | 0.00     |
+| 10,000 pairs | Score band (current practice) | none                     | −0.01                         | −0.01    | 0.01     | 0.98     | 0.95     |
 | 10,000 pairs | Score band (current practice) | 5% uniform               | 0.50                          | −4.70    | −5.26    | 0.00     | 0.00     |
-| 10,000 pairs | Score band (current practice) | 5%, x3 in most ambiguous | 0.60                          | −7.99    | −8.43    | 0.00     | 0.00     |
-| 10,000 pairs | Band × pattern                | none                     | 0.01                          | −0.06    | −0.03    | 0.94     | 0.94     |
-| 10,000 pairs | Band × pattern                | 5% uniform               | 0.51                          | −4.76    | −5.30    | 0.00     | 0.00     |
-| 10,000 pairs | Band × pattern                | 5%, x3 in most ambiguous | 0.60                          | −8.10    | −8.48    | 0.00     | 0.00     |
-| 10,000 pairs | Band × pattern × ambiguity    | none                     | −0.01                         | −0.07    | 0.00     | 0.94     | 0.95     |
-| 10,000 pairs | Band × pattern × ambiguity    | 5% uniform               | 0.48                          | −4.80    | −5.29    | 0.00     | 0.00     |
-| 10,000 pairs | Band × pattern × ambiguity    | 5%, x3 in most ambiguous | 0.60                          | −8.12    | −8.51    | 0.00     | 0.00     |
-| 5%           | Score band (current practice) | none                     | −0.00                         | 0.01     | 0.00     | 0.94     | 0.94     |
-| 5%           | Score band (current practice) | 5% uniform               | 0.47                          | −4.78    | −5.28    | 0.00     | 0.00     |
+| 10,000 pairs | Score band (current practice) | 5%, x3 in most ambiguous | 0.61                          | −7.98    | −8.44    | 0.00     | 0.00     |
+| 10,000 pairs | Band × pattern                | none                     | 0.01                          | 0.02     | −0.01    | 0.96     | 0.95     |
+| 10,000 pairs | Band × pattern                | 5% uniform               | 0.51                          | −4.70    | −5.28    | 0.00     | 0.00     |
+| 10,000 pairs | Band × pattern                | 5%, x3 in most ambiguous | 0.59                          | −8.04    | −8.46    | 0.00     | 0.00     |
+| 10,000 pairs | Band × pattern × ambiguity    | none                     | −0.01                         | 0.01     | 0.03     | 0.94     | 0.96     |
+| 10,000 pairs | Band × pattern × ambiguity    | 5% uniform               | 0.48                          | −4.73    | −5.25    | 0.00     | 0.00     |
+| 10,000 pairs | Band × pattern × ambiguity    | 5%, x3 in most ambiguous | 0.61                          | −8.04    | −8.49    | 0.00     | 0.00     |
+| 5%           | Score band (current practice) | none                     | 0.00                          | 0.01     | 0.00     | 0.94     | 0.94     |
+| 5%           | Score band (current practice) | 5% uniform               | 0.48                          | −4.78    | −5.29    | 0.00     | 0.00     |
 | 5%           | Score band (current practice) | 5%, x3 in most ambiguous | 0.62                          | −8.02    | −8.49    | 0.00     | 0.00     |
-| 5%           | Band × pattern                | none                     | −0.00                         | −0.06    | −0.02    | 0.91     | 0.96     |
-| 5%           | Band × pattern                | 5% uniform               | 0.48                          | −4.78    | −5.27    | 0.00     | 0.00     |
-| 5%           | Band × pattern                | 5%, x3 in most ambiguous | 0.59                          | −8.12    | −8.50    | 0.00     | 0.00     |
-| 5%           | Band × pattern × ambiguity    | none                     | −0.01                         | −0.07    | −0.00    | 0.92     | 0.97     |
-| 5%           | Band × pattern × ambiguity    | 5% uniform               | 0.51                          | −4.78    | −5.30    | 0.00     | 0.00     |
-| 5%           | Band × pattern × ambiguity    | 5%, x3 in most ambiguous | 0.62                          | −8.09    | −8.52    | 0.00     | 0.00     |
+| 5%           | Band × pattern                | none                     | 0.00                          | 0.00     | 0.00     | 0.91     | 0.96     |
+| 5%           | Band × pattern                | 5% uniform               | 0.48                          | −4.73    | −5.25    | 0.00     | 0.00     |
+| 5%           | Band × pattern                | 5%, x3 in most ambiguous | 0.59                          | −8.07    | −8.48    | 0.00     | 0.00     |
+| 5%           | Band × pattern × ambiguity    | none                     | −0.01                         | 0.00     | 0.02     | 0.95     | 0.97     |
+| 5%           | Band × pattern × ambiguity    | 5% uniform               | 0.50                          | −4.71    | −5.28    | 0.00     | 0.00     |
+| 5%           | Band × pattern × ambiguity    | 5%, x3 in most ambiguous | 0.62                          | −8.02    | −8.50    | 0.00     | 0.00     |
